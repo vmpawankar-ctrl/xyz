@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>CampusPulse</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#5843e8", "surface-container-high": "#262a31", "outline": "#928ea1", "on-secondary-fixed-variant": "#8c1900", "on-secondary-container": "#ffa08a", "surface-dim": "#10141a", "primary-fixed": "#e4dfff", "on-error": "#690005", "outline-variant": "#474555", "secondary": "#ffb4a3", "on-secondary-fixed": "#3d0600", "on-surface-variant": "#c8c4d8", "surface": "#10141a", "on-secondary": "#630f00", "tertiary": "#4edea3", "on-background": "#dfe2eb", "on-primary-container": "#ded8ff", "on-primary-fixed": "#150066", "surface-container-low": "#181c22", "tertiary-container": "#006f4b", "on-error-container": "#ffdad6", "primary-fixed-dim": "#c6c0ff", "error": "#ffb4ab", "on-primary-fixed-variant": "#3c1cce", "error-container": "#93000a", "secondary-fixed": "#ffdad2", "on-surface": "#dfe2eb", "surface-container-lowest": "#0a0e14", "on-tertiary-fixed-variant": "#005236", "secondary-container": "#8f1b01", "primary": "#c6c0ff", "secondary-fixed-dim": "#ffb4a3", "surface-variant": "#31353c", "surface-tint": "#c6c0ff", "background": "#10141a", "on-tertiary-container": "#68f5b8", "on-primary": "#2700a1", "on-tertiary-fixed": "#002113", "inverse-on-surface": "#2d3137", "on-tertiary": "#003824", "tertiary-fixed": "#6ffbbe", "inverse-primary": "#5540e5", "surface-container": "#1c2026", "tertiary-fixed-dim": "#4edea3", "surface-container-highest": "#31353c", "surface-bright": "#353940", "inverse-surface": "dfe2eb" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "margin-tablet": "2rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "margin-desktop": "3rem", "gutter-desktop": "1.5rem", "gutter": "1.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem", "margin": "1rem" }, "fontFamily": { "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"] }, "fontSize": { "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "700" }], "headline-xl-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "800" }], "headline-xl": ["44px", { "lineHeight": "52px", "fontWeight": "800" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-margin-desktop flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-xl flex-shrink-0"><div class="flex items-center gap-space-sm cursor-pointer select-none"><div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center shadow-[0_0_16px_rgba(88,67,232,0.4)]"><span class="material-symbols-outlined text-on-primary text-[20px]">bolt</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-extrabold tracking-tight text-on-surface leading-none">Campus<span class="text-primary">Pulse</span></span><span class="font-label-sm text-label-sm tracking-wider uppercase text-on-surface-variant font-bold">Collegiate Hub</span></div></div><nav class="hidden xl:flex items-center gap-space-xs p-space-xs bg-surface-container-lowest/60 rounded-full" data-active-classes="bg-surface-container-high text-on-surface font-label-lg font-bold rounded-full shadow-sm"><a aria-current="page" class="px-space-md py-space-xs transition-all duration-200 ease-out bg-surface-container-high text-on-surface font-label-lg font-bold rounded-full shadow-sm" data-path="explore-events" href="#">Explore Events</a><a class="px-space-md py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 rounded-full transition-all duration-200 ease-out" data-path="create-event" href="#">Create Event</a><a class="px-space-md py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 rounded-full transition-all duration-200 ease-out" data-path="admin-reports" href="#">Admin Reports</a><a class="px-space-md py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 rounded-full transition-all duration-200 ease-out" data-path="my-registrations" href="#">My Registrations</a></nav></div><div class="flex items-center gap-space-md"><div class="relative flex items-center bg-surface-container-low rounded-full p-space-xs shadow-inner"><div class="flex items-center gap-space-xs px-space-sm py-space-xs bg-primary-container text-on-primary-container rounded-full cursor-pointer shadow-[0_0_12px_rgba(88,67,232,0.3)] transition-all"><span class="material-symbols-outlined text-[16px]">school</span><span class="font-label-md text-label-md font-bold">Student</span><span class="material-symbols-outlined text-[14px]">expand_more</span></div></div><div class="relative hidden sm:flex items-center bg-surface-container-low rounded-full px-space-md py-space-xs gap-space-sm cursor-pointer hover:bg-surface-container hover:text-on-surface transition-colors"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><div class="flex flex-col text-left"><div class="flex items-center gap-space-xs"><span class="font-label-md text-label-md font-semibold text-on-surface">Alex R.</span><span class="font-label-sm text-label-sm text-outline font-mono">usr_8f92a1</span></div></div><span class="material-symbols-outlined text-outline text-[16px]">unfold_more</span></div><div class="h-6 w-px bg-surface-variant/40 hidden md:block"></div><button class="relative p-space-xs text-on-surface-variant hover:text-on-surface transition-colors rounded-full hover:bg-surface-container-high"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 bg-secondary-container rounded-full"></span></button><div class="cursor-pointer group flex items-center gap-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center transition-transform group-hover:scale-105 shadow-[0_0_12px_rgba(198,192,255,0.25)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Subtle Ambient Glow Orbs behind Hero -->
+<div class="relative w-full overflow-hidden px-margin-desktop py-space-md">
+<div class="absolute -top-32 left-1/4 w-96 h-96 bg-primary-container/20 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute top-20 right-10 w-80 h-80 bg-secondary-container/15 rounded-full blur-[100px] pointer-events-none"></div>
+<!-- HERO SPOTLIGHT BANNER: Neon Nights Music Fest -->
+<section class="relative w-full rounded-lg overflow-hidden bg-surface-container-low shadow-xl">
+<div class="bg-cover bg-center w-full min-h-[460px] relative flex flex-col justify-end p-space-xl" data-alt="Massive nighttime campus electronic music festival outdoor quad stage with deep violet and neon magenta laser beams, students cheering with glowing wristbands, high production LED monolithic screens in misty evening air, cinematic photography style with deep indigo shadows and electric cyan highlights" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBxXxZDOcw8sihoSp4thcO0rt1BsruDDbdIK5iILZKjEEd_IDB33BhZcj8cLSJKAcIEEX9wdfP0hRGzZ78CntTfLG9VVgsPI2GH9Vn0iXWE30iecadAbjef1AfgaQx7zlj1fD-4e548LnF4ggfkk6GrK0oa1FGvvFPTmqyOuZrY-5ym-qsNbWwNx6X04la6uke-7gfQlmZqD9CDXka6B6aGGxjKJ9CmwambJ766mnwl')">
+<!-- Gradient Scrim for crisp contrast -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/80 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+<!-- Overline Tag & Status Pill -->
+<div class="relative z-10 flex flex-wrap items-center gap-space-sm mb-space-sm">
+<span class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md shadow-md">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+            HEADLINE FESTIVAL
+          </span>
+<span class="px-space-md py-space-xs rounded-full bg-surface-container-highest/90 backdrop-blur-md text-on-surface font-label-sm text-label-sm tracking-wider uppercase">
+            EAST CAMPUS AMPHITHEATER • FRI, OCT 24 • 8:00 PM
+          </span>
+</div>
+<!-- Headline & Info Row -->
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-end">
+<div class="lg:col-span-8 flex flex-col gap-space-xs">
+<h1 class="font-headline-xl text-headline-xl text-on-surface font-extrabold tracking-tight leading-none drop-shadow-sm">
+              Neon Nights: Fall Quad Music Fest
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+              Bass drop meets campus spirit. Three stages, curated student DJs, food truck alley, and immersive laser art installations brought to you by the Student Entertainment Board.
+            </p>
+<!-- Metadata Indicators -->
+<div class="flex items-center gap-space-md pt-space-xs">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-tertiary">confirmation_number</span>
+<span>Free Student Pass (ID Req.)</span>
+</div>
+<span class="text-outline-variant font-label-sm">•</span>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-primary">groups</span>
+<span>Hosted by SEB &amp; Quad Council</span>
+</div>
+</div>
+</div>
+<!-- Live Counter & RSVP CTA Action Box -->
+<div class="lg:col-span-4 flex flex-col gap-space-sm p-space-md rounded bg-surface-container/90 backdrop-blur-xl shadow-lg">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold">Confirmed RSVPs</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg font-extrabold text-tertiary" id="hero-rsvp-count">3,412</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">/ 4,000 Tier 1</span>
+</div>
+</div>
+<div class="h-9 w-9 rounded-full bg-tertiary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[20px]">local_fire_department</span>
+</div>
+</div>
+<!-- Mini Progress Bar -->
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full transition-all duration-500" style="width: 85%;"></div>
+</div>
+<!-- Single Tap RSVP Button -->
+<button class="w-full mt-space-xs py-space-sm px-space-lg rounded-full bg-primary-container hover:bg-inverse-primary text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-space-xs shadow-md transition-all active:scale-[0.98]" id="hero-rsvp-btn" onclick="toggleHeroRSVP(this)">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>1-Tap Claim Campus Pass</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- COMPREHENSIVE FILTER & DISCOVERY BAR -->
+<section class="mt-space-lg w-full bg-surface-container rounded-lg p-space-md shadow-md flex flex-col gap-space-md">
+<!-- Top Row: Search input + Date Range + Free Toggle + Sort Selector -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md items-center">
+<!-- Search Bar -->
+<div class="md:col-span-4 relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-md text-outline text-[20px]">search</span>
+<input class="w-full pl-11 pr-space-md py-space-sm bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md rounded-full focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Search events, clubs, venues, or tags..." type="text"/>
+</div>
+<!-- Date Range Quick Selector -->
+<div class="md:col-span-3 flex items-center bg-surface-container-lowest px-space-md py-space-xs rounded-full gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">calendar_today</span>
+<select class="bg-transparent text-on-surface font-label-md text-label-md focus:outline-none w-full cursor-pointer">
+<option class="bg-surface-container-lowest text-on-surface" value="this-week">This Week (Oct 20 - 27)</option>
+<option class="bg-surface-container-lowest text-on-surface" value="today">Today Only</option>
+<option class="bg-surface-container-lowest text-on-surface" value="this-weekend">This Weekend</option>
+<option class="bg-surface-container-lowest text-on-surface" value="next-week">Next 14 Days</option>
+<option class="bg-surface-container-lowest text-on-surface" value="month">Full Month</option>
+</select>
+</div>
+<!-- Free Only Toggle -->
+<div class="md:col-span-2 flex items-center justify-start md:justify-center">
+<label class="inline-flex items-center gap-space-xs cursor-pointer select-none">
+<input checked="" class="sr-only peer" id="free-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-primary-container after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container relative"></div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Free Only</span>
+</label>
+</div>
+<!-- Sort Dropdown -->
+<div class="md:col-span-3 flex items-center justify-end bg-surface-container-lowest px-space-md py-space-xs rounded-full gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[18px]">sort</span>
+<span class="font-label-sm text-label-sm text-outline uppercase font-bold">Sort:</span>
+<select class="bg-transparent text-on-surface font-label-md text-label-md focus:outline-none cursor-pointer">
+<option class="bg-surface-container-lowest text-on-surface" value="trending">🔥 Trending Momentum</option>
+<option class="bg-surface-container-lowest text-on-surface" value="date-asc">Date: Happening Soonest</option>
+<option class="bg-surface-container-lowest text-on-surface" value="capacity">Capacity: Filling Fast</option>
+<option class="bg-surface-container-lowest text-on-surface" value="alphabetical">Name A-Z</option>
+</select>
+</div>
+</div>
+<!-- Bottom Row: Category Horizontal Tabs -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-space-xs">
+<button class="px-space-md py-space-xs rounded-full bg-primary-container text-on-primary font-label-md text-label-md font-bold whitespace-nowrap shadow-sm">
+          All (48)
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors">
+          💻 Hackathons &amp; Dev
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors">
+          🚀 Tech &amp; AI
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors">
+          🎨 Arts &amp; Music
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors">
+          🏀 Sports &amp; Rec
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors">
+          🏛️ Greek Life
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors">
+          🌱 Social Impact
+        </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors">
+          💼 Career &amp; Networking
+        </button>
+</div>
+</section>
+<!-- MAIN DISCOVERY WORKSPACE: Multi-column Grid + Live Sticky Sidebar -->
+<div class="mt-space-lg grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT: Multi-column Campus Event Cards Grid (8 cols on desktop) -->
+<main class="xl:col-span-8 flex flex-col gap-space-lg">
+<!-- Section Header with Quick Counter -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">explore</span>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Trending Campus Events</h2>
+<span class="ml-space-xs px-space-xs py-[2px] rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-mono">18 Live Now</span>
+</div>
+<div class="flex items-center gap-space-xs text-outline font-label-md text-label-md">
+<span>Showing filtered results</span>
+</div>
+</div>
+<!-- 2-Column Responsive Event Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- EVENT CARD 1: Hackathon -->
+<article class="flex flex-col bg-surface-container-low rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group">
+<!-- Media Cover -->
+<div class="relative w-full h-48 overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern university engineering building atrium with students working on laptops during hackathon, glowing monitor screens with code, blue ambient tech lighting and collaborative workspaces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTn9wOrCxdTxr9AD5yCSBO1PPUWr_UiJy_4KPuKfyP_XtNoYwUkZIu5-9e-3xJkp7QMZoAx_lRFksA8zFbeOgVyKnwCCEIxS9PAAmwh3VilTuh7tUaHtMffqnlVDbIUUu3OnzKpKWtRpnhnAvkYmB3nHq7DKX1M-tz_eQbFQvsUAvSsBJdJ5_UDW3nYfQNwhZ8Tr8ezd7Ziacb-WLTbDfeij1xrzO_vPA4Biwz_Fui"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<!-- Badges -->
+<div class="absolute top-space-sm left-space-sm flex items-center gap-space-xs">
+<span class="px-space-sm py-[2px] rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold shadow-sm">
+                  🔥 POPULAR
+                </span>
+<span class="px-space-sm py-[2px] rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-primary font-label-sm text-label-sm font-mono font-bold">
+                  HACKATHON
+                </span>
+</div>
+<!-- Organizer Club Avatar -->
+<div class="absolute bottom-space-xs left-space-sm flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold text-label-sm shadow-md">
+                  ACM
+                </div>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface drop-shadow-md">ACM Student Chapter</span>
+</div>
+</div>
+<!-- Content Body -->
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                    Sat, Oct 25 • 9:00 AM - 9:00 PM
+                  </span>
+<span class="font-mono text-tertiary font-bold">FREE</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface group-hover:text-primary transition-colors">
+                  HackPulse 2025: 24h AI Forge
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                  Build production LLM campus agents with mentors from OpenAI and Google. Over $15K in student prizes, catered meals, and GPU credits provided.
+                </p>
+<!-- Location Badge -->
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm mt-space-xs">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Gates Science Hall • Maker Atrium</span>
+</div>
+</div>
+<!-- Bottom Action & Capacity Gauge -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<!-- Capacity Meter -->
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-error font-bold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                    42 spots left
+                  </span>
+<span class="text-outline">458 / 500 cap</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 91%;"></div>
+</div>
+<!-- Action Button -->
+<button class="mt-space-xs w-full py-space-xs px-space-md rounded-full bg-primary-container hover:bg-inverse-primary text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-space-xs shadow-sm transition-all" data-endpoint="POST /api/registrations" data-event-id="evt_hack_01" onclick="handleQuickRSVP(this)">
+<span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+<span>Register RSVP</span>
+</button>
+</div>
+</div>
+</article>
+<!-- EVENT CARD 2: Live Workshop -->
+<article class="flex flex-col bg-surface-container-low rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group">
+<div class="relative w-full h-48 overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Design lab interior with neon ambient purple uplights, students collaborating around interactive digital whiteboards and design sprint prototypes, stylish modern university atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUB9dOyiJ9GAdxb7w3NWSKUfD49wd1EksFVPtEWkbD0-WMy8cE9kEHRLIpts6q_cPzCAoyd7SkpV9zwIxzJI9U50eNMitHkB8jvULjHW2JbL5gAb4Lr16iFCvdtxUBnW9u4fWtLN-Xwj37RF3vPCLdf2F8nKbsY_gCVWu-4oC6ExrbTdVFZtxrzNbE6QNLTeQhR7FdP22GbtVDJYQbIHI2Vm__NJk38TD69mxN099x"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-space-xs">
+<span class="px-space-sm py-[2px] rounded-full bg-tertiary text-on-tertiary font-label-sm text-label-sm font-bold shadow-sm flex items-center gap-[4px]">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary animate-pulse"></span>
+                  LIVE NOW
+                </span>
+<span class="px-space-sm py-[2px] rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-mono font-bold">
+                  WORKSHOP
+                </span>
+</div>
+<div class="absolute bottom-space-xs left-space-sm flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-label-sm shadow-md">
+                  UX
+                </div>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface drop-shadow-md">Design Guild</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                    Today • 4:00 PM - 6:30 PM
+                  </span>
+<span class="font-mono text-tertiary font-bold">FREE</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface group-hover:text-primary transition-colors">
+                  Spatial Interfaces &amp; Apple Vision Pro Sprint
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                  Hands-on Figma spatial prototyping and SwiftUI sandbox testing. Hardware headsets available on a first-come queue basis.
+                </p>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm mt-space-xs">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Innovation Hub • XR Lab Rm 302</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-tertiary font-bold">12 spots left</span>
+<span class="text-outline">68 / 80 cap</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 85%;"></div>
+</div>
+<button class="mt-space-xs w-full py-space-xs px-space-md rounded-full bg-primary-container hover:bg-inverse-primary text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-space-xs shadow-sm transition-all" data-endpoint="POST /api/registrations" data-event-id="evt_xr_02" onclick="handleQuickRSVP(this)">
+<span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+<span>Register RSVP</span>
+</button>
+</div>
+</div>
+</article>
+<!-- EVENT CARD 3: Sports / Greek Tournament -->
+<article class="flex flex-col bg-surface-container-low rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group">
+<div class="relative w-full h-48 overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="University floodlit basketball courts at twilight with energetic crowd cheering student intramural championship game, action shot under dramatic stadium lights and dusk sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL2zf5IuASguvcjtWyNC72O7NutC3kFD0PSvoSo7xZNPpVYsQEDjh8Ll4iHIQdT18WMJi3iQcvf7UMl127l2nXB2sEoiScCzZM7x8gvVslih96AsNakr8txz3AsyMz2cutv4YZwz614GCQ73TUzHMAaU5h-EffRdJwLV10d1FK_o8NmaNZZFWvwBCZAnGvsC6X_7JS54Mqt0XRkrhXdJZARPMN2wznqxsS6oJjOhmm"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-space-xs">
+<span class="px-space-sm py-[2px] rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm font-bold shadow-sm">
+                  TOURNAMENT
+                </span>
+<span class="px-space-sm py-[2px] rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-mono font-bold">
+                  SPORTS
+                </span>
+</div>
+<div class="absolute bottom-space-xs left-space-sm flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-bold text-label-sm shadow-md">
+                  REC
+                </div>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface drop-shadow-md">Campus Intramurals</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                    Sun, Oct 26 • 6:00 PM
+                  </span>
+<span class="font-mono text-tertiary font-bold">FREE RSVP</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface group-hover:text-primary transition-colors">
+                  Midnight Madness 3v3 Hoops Classic
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                  Annual Greek &amp; Dorm bracket battle. DJ booth courtside, halftime slam dunk exhibition, and campus merchandise giveaways.
+                </p>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm mt-space-xs">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Student Recreation Complex Court 1</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-tertiary font-bold">110 spectator spots left</span>
+<span class="text-outline">290 / 400 cap</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 72%;"></div>
+</div>
+<button class="mt-space-xs w-full py-space-xs px-space-md rounded-full bg-primary-container hover:bg-inverse-primary text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-space-xs shadow-sm transition-all" data-endpoint="POST /api/registrations" data-event-id="evt_hoops_03" onclick="handleQuickRSVP(this)">
+<span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+<span>Register RSVP</span>
+</button>
+</div>
+</div>
+</article>
+<!-- EVENT CARD 4: Arts & Culture -->
+<article class="flex flex-col bg-surface-container-low rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group">
+<div class="relative w-full h-48 overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Modern university fine arts gallery exhibition opening with students mingling near dramatic large-format abstract digital prints and spotlighted sculptures, dark atmospheric aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZthAniUVpBnT7J6xCw4_RI7bX8M0audxTWl2_si7uaxRNbvUntsedC4LCN1l4Ad7-6eErGpkkznpJMfT35u3y7jpBeBTQc-vnSIxxoWNeASrQCIYjXAQLMyDwL0CoyMdVwhP29Tt-HtooJUeaC7iVQ2BQkh3Lcc0gsVddEsxnzNAtnN3bhlpSYjMvwCwqVYAHvyUcqHGDtDC2NF67SaFuoiQA3j4J_IjGJHE9e_DX"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<div class="absolute top-space-sm left-space-sm flex items-center gap-space-xs">
+<span class="px-space-sm py-[2px] rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-mono font-bold">
+                  EXHIBITION
+                </span>
+</div>
+<div class="absolute bottom-space-xs left-space-sm flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold text-label-sm shadow-md">
+                  FA
+                </div>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface drop-shadow-md">Fine Arts Society</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span>
+                    Thu, Oct 29 • 7:00 PM
+                  </span>
+<span class="font-mono text-tertiary font-bold">FREE ADMISSION</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface group-hover:text-primary transition-colors">
+                  Generative Visions: Senior Media Showcase
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                  Immersive projection-mapped gallery opening featuring interactive generative code installations, sound sculptures, and complimentary mocktail bar.
+                </p>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm mt-space-xs">
+<span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+<span>Kaufman Fine Arts Center • Gallery A</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-tertiary font-bold">85 spots left</span>
+<span class="text-outline">165 / 250 cap</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 66%;"></div>
+</div>
+<button class="mt-space-xs w-full py-space-xs px-space-md rounded-full bg-primary-container hover:bg-inverse-primary text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-space-xs shadow-sm transition-all" data-endpoint="POST /api/registrations" data-event-id="evt_art_04" onclick="handleQuickRSVP(this)">
+<span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+<span>Register RSVP</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Campus Interactive Map Anchor Card -->
+<div class="mt-space-sm w-full bg-surface-container-low rounded-lg p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">map</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Live Campus Venue Map</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Auto-syncing Geofences</span>
+</div>
+<div class="w-full h-56 rounded bg-cover bg-center relative overflow-hidden shadow-inner flex items-end p-space-md" data-location="Stanford University Quad, Stanford, CA" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDgVNqnFAQff1BlA45yMW_mk-N4jHzQX8p-CGWgAlDTNz0h9wKziDwRV0rQ4WpMx9oYDyBxtNWxRP0v44RSs_NCcK9OEIMlBXCxLlAWtPtS82bqtQsjrWQ5_n4FWNfqdP8-qkBUV8ng1iClpIloHTjM2lkWFogVcEhiBMPaAJyKNgUAeh77ltEAClWdfk5ayPjy2Vl6A-gBBUXcd_c_aImkVpeKG1_Ky44mOAg1tBfe')">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-surface-container-lowest/30 to-transparent"></div>
+<div class="relative z-10 flex items-center justify-between w-full">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-tertiary animate-ping"></span>
+<span class="font-label-md text-label-md font-bold text-on-surface">3 Live Venues In Session</span>
+</div>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-bold hover:bg-surface-bright transition-colors">
+                Expand Interactive Floorplan
+              </button>
+</div>
+</div>
+</div>
+</main>
+<!-- RIGHT STICKY WIDGET SIDEBAR: Active Passes + Live Activity Pulse (4 cols on desktop) -->
+<aside class="xl:col-span-4 flex flex-col gap-space-lg sticky top-20">
+<!-- WIDGET 1: Your Active Passes -->
+<div class="bg-surface-container rounded-lg p-space-md shadow-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">badge</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Your Active Passes</h3>
+</div>
+<span class="px-space-xs py-[2px] rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold" id="active-pass-counter">2 Passes</span>
+</div>
+<!-- Digital Wallet Pass Card -->
+<div class="relative p-space-md rounded bg-gradient-to-br from-surface-container-high to-surface-container-lowest shadow-md overflow-hidden flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-mono text-outline uppercase">Pass #CP-89211</span>
+<span class="flex items-center gap-space-xs px-space-xs py-[2px] rounded-full bg-tertiary-container/40 text-tertiary font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                VALIDATED
+              </span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-label-lg text-label-lg font-bold text-on-surface">CyberSec Capture The Flag</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Turing Hall • Rm 104 • Tomorrow, 5 PM</span>
+</div>
+<!-- Stylized Micro QR & Barcode -->
+<div class="pt-space-xs flex items-center justify-between border-t border-surface-variant/30">
+<div class="flex items-center gap-space-xs">
+<!-- Inline SVG Barcode visual -->
+<svg class="h-6 w-24 text-on-surface opacity-80" fill="currentColor" viewbox="0 0 100 24">
+<rect height="24" width="3" x="0"></rect>
+<rect height="24" width="2" x="5"></rect>
+<rect height="24" width="4" x="9"></rect>
+<rect height="24" width="1" x="15"></rect>
+<rect height="24" width="5" x="18"></rect>
+<rect height="24" width="2" x="25"></rect>
+<rect height="24" width="3" x="29"></rect>
+<rect height="24" width="6" x="34"></rect>
+<rect height="24" width="2" x="42"></rect>
+<rect height="24" width="3" x="46"></rect>
+<rect height="24" width="1" x="51"></rect>
+<rect height="24" width="5" x="54"></rect>
+<rect height="24" width="2" x="61"></rect>
+<rect height="24" width="4" x="65"></rect>
+<rect height="24" width="1" x="71"></rect>
+<rect height="24" width="3" x="74"></rect>
+<rect height="24" width="6" x="79"></rect>
+<rect height="24" width="2" x="87"></rect>
+<rect height="24" width="4" x="91"></rect>
+<rect height="24" width="3" x="97"></rect>
+</svg>
+<span class="font-mono text-outline font-label-sm text-[10px]">TICKET SCAN READY</span>
+</div>
+<button class="p-space-xs text-primary hover:text-on-surface transition-colors" title="View Full QR Modal">
+<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+</button>
+</div>
+</div>
+<!-- Second Active Pass Mini Row -->
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container-high/60">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">sports_volleyball</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Club Volleyball Open Trials</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">North Gym • Oct 28</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">Confirmed</span>
+</div>
+<a class="text-center font-label-md text-label-md text-primary hover:underline pt-space-xs" href="#">
+            Manage All Passes &amp; QR Downloads →
+          </a>
+</div>
+<!-- WIDGET 2: Live Campus Activity Pulse -->
+<div class="bg-surface-container rounded-lg p-space-md shadow-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-[22px]">ssid_chart</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Campus Activity Pulse</h3>
+</div>
+<div class="flex items-center gap-space-xs text-tertiary font-label-sm text-label-sm font-bold">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+              REALTIME
+            </div>
+</div>
+<!-- Real-Time Activity Feed Items -->
+<div class="flex flex-col gap-space-sm" id="activity-pulse-feed">
+<div class="flex items-start gap-space-sm p-space-xs rounded hover:bg-surface-container-high transition-colors">
+<div class="w-7 h-7 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center text-on-primary text-[12px] font-bold">
+                JD
+              </div>
+<div class="flex flex-col">
+<p class="font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold text-on-surface">Jordan D.</span> just RSVP'd to <span class="text-primary font-medium">Neon Nights Fest</span>
+</p>
+<span class="font-label-sm text-[10px] text-outline">2 mins ago • Engineering Dorms</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm p-space-xs rounded hover:bg-surface-container-high transition-colors">
+<div class="w-7 h-7 rounded-full bg-secondary-container flex-shrink-0 flex items-center justify-center text-on-secondary text-[12px] font-bold">
+                ML
+              </div>
+<div class="flex flex-col">
+<p class="font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold text-on-surface">Maya Lin</span> checked into <span class="text-primary font-medium">Spatial Vision Pro Sprint</span>
+</p>
+<span class="font-label-sm text-[10px] text-outline">7 mins ago • Innovation Hub Gate</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm p-space-xs rounded hover:bg-surface-container-high transition-colors">
+<div class="w-7 h-7 rounded-full bg-tertiary-container flex-shrink-0 flex items-center justify-center text-on-tertiary text-[12px] font-bold">
+                TK
+              </div>
+<div class="flex flex-col">
+<p class="font-body-sm text-body-sm text-on-surface">
+<span class="font-semibold text-on-surface">Tariq K.</span> created team <span class="text-on-surface font-semibold">'NeuralKnights'</span> for HackPulse
+                </p>
+<span class="font-label-sm text-[10px] text-outline">14 mins ago • ACM Slack Sync</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm p-space-xs rounded hover:bg-surface-container-high transition-colors">
+<div class="w-7 h-7 rounded-full bg-surface-bright flex-shrink-0 flex items-center justify-center text-primary text-[12px] font-bold">
+<span class="material-symbols-outlined text-[16px]">celebration</span>
+</div>
+<div class="flex flex-col">
+<p class="font-body-sm text-body-sm text-on-surface">
+<span class="text-tertiary font-semibold">Tier 1 Sold Out:</span> Neon Nights opened 600 auxiliary wristband slots
+                </p>
+<span class="font-label-sm text-[10px] text-outline">22 mins ago • Campus Admin</span>
+</div>
+</div>
+</div>
+<!-- University Event Pulse Metrics Card -->
+<div class="mt-space-xs p-space-sm rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline font-bold">WEEKLY VELOCITY</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">8,940 RSVPs</span>
+</div>
+<!-- Sparkline SVG -->
+<svg class="w-24 h-10 text-primary" fill="none" viewbox="0 0 100 40">
+<path d="M0 32 L15 28 L30 35 L45 18 L60 22 L75 8 L90 14 L100 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M0 32 L15 28 L30 35 L45 18 L60 22 L75 8 L90 14 L100 4 L100 40 L0 40 Z" fill="currentColor" fill-opacity="0.1"></path>
+</svg>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- INLINE CLIENT MICRO-INTERACTIONS -->
+<script>
+    function toggleHeroRSVP(btn) {
+      const isRegistered = btn.getAttribute('data-registered') === 'true';
+      const counterEl = document.getElementById('hero-rsvp-count');
+      let currentVal = parseInt(counterEl.innerText.replace(/,/g, ''), 10) || 3412;
+
+      if (!isRegistered) {
+        btn.setAttribute('data-registered', 'true');
+        btn.classList.remove('bg-primary-container', 'hover:bg-inverse-primary');
+        btn.classList.add('bg-tertiary', 'text-on-tertiary');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span><span>Pass Reserved &bull; QR Generated</span>';
+        counterEl.innerText = (currentVal + 1).toLocaleString();
+        
+        // Add item to pulse feed
+        prependPulseActivity("You", "claimed VIP Student Pass for", "Neon Nights Fest");
+      } else {
+        btn.setAttribute('data-registered', 'false');
+        btn.classList.remove('bg-tertiary', 'text-on-tertiary');
+        btn.classList.add('bg-primary-container', 'hover:bg-inverse-primary');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">bolt</span><span>1-Tap Claim Campus Pass</span>';
+        counterEl.innerText = (currentVal - 1).toLocaleString();
+      }
+    }
+
+    function handleQuickRSVP(btn) {
+      const endpoint = btn.getAttribute('data-endpoint') || 'POST /api/registrations';
+      const evtId = btn.getAttribute('data-event-id');
+      const isClaimed = btn.getAttribute('data-claimed') === 'true';
+
+      if (!isClaimed) {
+        btn.setAttribute('data-claimed', 'true');
+        btn.classList.remove('bg-primary-container', 'hover:bg-inverse-primary');
+        btn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">done</span><span>Registered!</span>';
+        
+        // Update pass counter in sidebar
+        const passCounter = document.getElementById('active-pass-counter');
+        if (passCounter) {
+          passCounter.innerText = "3 Passes";
+        }
+        prependPulseActivity("Alex R.", "secured spot at", evtId.toUpperCase());
+      } else {
+        btn.setAttribute('data-claimed', 'false');
+        btn.classList.remove('bg-tertiary-container', 'text-on-tertiary-container');
+        btn.classList.add('bg-primary-container', 'hover:bg-inverse-primary');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">how_to_reg</span><span>Register RSVP</span>';
+      }
+    }
+
+    function prependPulseActivity(user, action, target) {
+      const feed = document.getElementById('activity-pulse-feed');
+      if (!feed) return;
+      const newRow = document.createElement('div');
+      newRow.className = "flex items-start gap-space-sm p-space-xs rounded bg-surface-container-high/40 transition-colors animate-fade-in";
+      newRow.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-tertiary flex-shrink-0 flex items-center justify-center text-on-tertiary text-[12px] font-bold">
+          ★
+        </div>
+        <div class="flex flex-col">
+          <p class="font-body-sm text-body-sm text-on-surface">
+            <span class="font-semibold text-on-surface">${user}</span> ${action} <span class="text-tertiary font-semibold">${target}</span>
+          </p>
+          <span class="font-label-sm text-[10px] text-tertiary font-mono">Just now &bull; Live Session</span>
+        </div>
+      `;
+      feed.prepend(newRow);
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-xl mt-space-xl"><div class="w-full px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[14px]">bolt</span></div><span class="font-headline-sm text-headline-sm text-on-surface">CampusPulse</span><span class="text-outline text-body-sm font-body-sm">© 2025 Collegiate Event Management Ecosystem.</span></div><div class="flex items-center gap-space-lg text-body-sm font-body-sm text-on-surface-variant"><a class="hover:text-on-surface transition-colors" href="#">Campus Compliance</a><a class="hover:text-on-surface transition-colors" href="#">API Directory</a><a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" href="#">Help Center</a></div></div></footer></body></html>

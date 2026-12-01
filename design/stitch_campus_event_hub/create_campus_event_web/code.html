@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>CampusPulse</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary-container": "#5843e8", "surface-container-high": "#262a31", "outline": "#928ea1", "on-secondary-fixed-variant": "#8c1900", "on-secondary-container": "#ffa08a", "surface-dim": "#10141a", "primary-fixed": "#e4dfff", "on-error": "#690005", "outline-variant": "#474555", "secondary": "#ffb4a3", "on-secondary-fixed": "#3d0600", "on-surface-variant": "#c8c4d8", "surface": "#10141a", "on-secondary": "#630f00", "tertiary": "#4edea3", "on-background": "#dfe2eb", "on-primary-container": "#ded8ff", "on-primary-fixed": "#150066", "surface-container-low": "#181c22", "tertiary-container": "#006f4b", "on-error-container": "#ffdad6", "primary-fixed-dim": "#c6c0ff", "error": "#ffb4ab", "on-primary-fixed-variant": "#3c1cce", "error-container": "#93000a", "secondary-fixed": "#ffdad2", "on-surface": "#dfe2eb", "surface-container-lowest": "#0a0e14", "on-tertiary-fixed-variant": "#005236", "secondary-container": "#8f1b01", "primary": "#c6c0ff", "secondary-fixed-dim": "#ffb4a3", "surface-variant": "#31353c", "surface-tint": "#c6c0ff", "background": "#10141a", "on-tertiary-container": "#68f5b8", "on-primary": "#2700a1", "on-tertiary-fixed": "#002113", "inverse-on-surface": "#2d3137", "on-tertiary": "#003824", "tertiary-fixed": "#6ffbbe", "inverse-primary": "#5540e5", "surface-container": "#1c2026", "tertiary-fixed-dim": "#4edea3", "surface-container-highest": "#31353c", "surface-bright": "#353940", "inverse-surface": "dfe2eb" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "margin-tablet": "2rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "margin-desktop": "3rem", "gutter-desktop": "1.5rem", "gutter": "1.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem", "margin": "1rem" }, "fontFamily": { "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"] }, "fontSize": { "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "700" }], "headline-xl-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "800" }], "headline-xl": ["44px", { "lineHeight": "52px", "fontWeight": "800" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-margin-desktop flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-xl flex-shrink-0"><div class="flex items-center gap-space-sm cursor-pointer select-none"><div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center shadow-[0_0_16px_rgba(88,67,232,0.4)]"><span class="material-symbols-outlined text-on-primary text-[20px]">bolt</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-extrabold tracking-tight text-on-surface leading-none">Campus<span class="text-primary">Pulse</span></span><span class="font-label-sm text-label-sm tracking-wider uppercase text-on-surface-variant font-bold">Collegiate Hub</span></div></div><nav class="hidden xl:flex items-center gap-space-xs p-space-xs bg-surface-container-lowest/60 rounded-full" data-active-classes="bg-surface-container-high text-on-surface font-label-lg font-bold rounded-full shadow-sm"><a class="px-space-md py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 rounded-full transition-all duration-200 ease-out" data-path="explore-events" href="#">Explore Events</a><a aria-current="page" class="px-space-md py-space-xs transition-all duration-200 ease-out bg-surface-container-high text-on-surface font-label-lg font-bold rounded-full shadow-sm" data-path="create-event" href="#">Create Event</a><a class="px-space-md py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 rounded-full transition-all duration-200 ease-out" data-path="admin-reports" href="#">Admin Reports</a><a class="px-space-md py-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 rounded-full transition-all duration-200 ease-out" data-path="my-registrations" href="#">My Registrations</a></nav></div><div class="flex items-center gap-space-md"><div class="relative flex items-center bg-surface-container-low rounded-full p-space-xs shadow-inner"><div class="flex items-center gap-space-xs px-space-sm py-space-xs bg-primary-container text-on-primary-container rounded-full cursor-pointer shadow-[0_0_12px_rgba(88,67,232,0.3)] transition-all"><span class="material-symbols-outlined text-[16px]">school</span><span class="font-label-md text-label-md font-bold">Student</span><span class="material-symbols-outlined text-[14px]">expand_more</span></div></div><div class="relative hidden sm:flex items-center bg-surface-container-low rounded-full px-space-md py-space-xs gap-space-sm cursor-pointer hover:bg-surface-container hover:text-on-surface transition-colors"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><div class="flex flex-col text-left"><div class="flex items-center gap-space-xs"><span class="font-label-md text-label-md font-semibold text-on-surface">Alex R.</span><span class="font-label-sm text-label-sm text-outline font-mono">usr_8f92a1</span></div></div><span class="material-symbols-outlined text-outline text-[16px]">unfold_more</span></div><div class="h-6 w-px bg-surface-variant/40 hidden md:block"></div><button class="relative p-space-xs text-on-surface-variant hover:text-on-surface transition-colors rounded-full hover:bg-surface-container-high"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 bg-secondary-container rounded-full"></span></button><div class="cursor-pointer group flex items-center gap-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center transition-transform group-hover:scale-105 shadow-[0_0_12px_rgba(198,192,255,0.25)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<div class="w-full px-margin-desktop py-space-lg">
+<!-- Breadcrumb & Studio Header Strip -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary">Organizer Studio</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live Event Provisioning</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-sm text-label-sm text-tertiary font-mono">STAGE://SANDBOX-09</span>
+</div>
+<div class="flex items-center gap-space-md">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Create Collegiate Event</h1>
+<span class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-high text-tertiary font-label-sm text-label-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+            Realtime Sync Active
+          </span>
+</div>
+</div>
+<!-- Top Action Status -->
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-all font-label-md text-label-md" id="discardBtn">
+<span class="material-symbols-outlined text-[16px]">close</span>
+          Discard
+        </button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface transition-all font-label-md text-label-md shadow-sm" id="topSaveDraftBtn">
+<span class="material-symbols-outlined text-[16px]">bookmark</span>
+          Save Draft
+        </button>
+</div>
+</div>
+<!-- Main Two-Column Studio Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-desktop items-start">
+<!-- Left Column: Structured Multi-Step Builder Form (7 Cols) -->
+<div class="xl:col-span-7 flex flex-col gap-space-lg">
+<!-- Step 1: Event Identity -->
+<section class="bg-surface-container-low rounded-DEFAULT p-space-lg shadow-xl relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline-sm text-headline-sm font-bold">1</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Event Identity</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Core taxonomy, title, and student-facing descriptors.</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-primary uppercase font-mono tracking-wider">Required</span>
+</div>
+<div class="space-y-space-md">
+<!-- Event Title Input -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="eventTitleInput">Event Headline</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest text-on-surface rounded-DEFAULT px-space-md py-space-sm placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container transition-all font-body-md text-body-md" id="eventTitleInput" placeholder="e.g. Midnight Capture The Flag, Quad Sonic Showcase..." type="text" value="Quantum Hacks &amp; AI Summit 2025"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono font-label-sm text-label-sm text-outline" id="titleCharCount">34/80</span>
+</div>
+</div>
+<!-- Realm / Category Pills -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface">Collegiate Realm / Category</label>
+<div class="flex flex-wrap gap-space-xs" id="realmContainer">
+<button class="realm-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-primary-container text-on-primary-container transition-all flex items-center gap-space-xs shadow-sm" data-realm="Tech" type="button">
+<span class="material-symbols-outlined text-[16px]">code</span>
+                  Tech
+                </button>
+<button class="realm-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all flex items-center gap-space-xs" data-realm="Arts" type="button">
+<span class="material-symbols-outlined text-[16px]">palette</span>
+                  Arts
+                </button>
+<button class="realm-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all flex items-center gap-space-xs" data-realm="Sports" type="button">
+<span class="material-symbols-outlined text-[16px]">fitness_center</span>
+                  Sports
+                </button>
+<button class="realm-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all flex items-center gap-space-xs" data-realm="Academic" type="button">
+<span class="material-symbols-outlined text-[16px]">school</span>
+                  Academic
+                </button>
+<button class="realm-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all flex items-center gap-space-xs" data-realm="Social" type="button">
+<span class="material-symbols-outlined text-[16px]">celebration</span>
+                  Social
+                </button>
+</div>
+</div>
+<!-- Brief Tagline / Description -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="eventTaglineInput">Short Pitch &amp; Highlights</label>
+<textarea class="w-full bg-surface-container-lowest text-on-surface rounded-DEFAULT p-space-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container transition-all font-body-md text-body-md" id="eventTaglineInput" placeholder="What should students bring? Why is it unmissable?" rows="3">Join over 250 engineers, designers, and neural architecture enthusiasts for 36 hours of continuous hacking, midnight boba runs, and $15,000 in ecosystem grants.</textarea>
+</div>
+</div>
+</section>
+<!-- Step 2: Schedule & Space -->
+<section class="bg-surface-container-low rounded-DEFAULT p-space-lg shadow-xl relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline-sm text-headline-sm font-bold">2</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Schedule &amp; Space</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Timestamps and certified campus venues.</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span> Verified Calendar
+            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mb-space-md">
+<!-- Date Picker -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface">Event Date</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-lowest text-on-surface rounded-DEFAULT px-space-md py-space-sm focus:outline-none focus:ring-2 focus:ring-primary-container transition-all font-body-md text-body-md" id="eventDateInput" type="date" value="2025-11-14"/>
+</div>
+</div>
+<!-- Start Time -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface">Kickoff Time</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-lowest text-on-surface rounded-DEFAULT px-space-md py-space-sm focus:outline-none focus:ring-2 focus:ring-primary-container transition-all font-body-md text-body-md" id="startTimeInput" type="time" value="18:00"/>
+</div>
+</div>
+<!-- End Time -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface">Wrap-up Time</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-lowest text-on-surface rounded-DEFAULT px-space-md py-space-sm focus:outline-none focus:ring-2 focus:ring-primary-container transition-all font-body-md text-body-md" id="endTimeInput" type="time" value="23:30"/>
+</div>
+</div>
+</div>
+<!-- Campus Venue Selector & Pills -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface">Campus Venue / Room</label>
+<div class="flex flex-wrap gap-space-xs mb-space-xs" id="quickVenues">
+<button class="venue-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-primary-container text-on-primary-container transition-all flex items-center gap-space-xs" data-venue="Science &amp; Tech Atrium (Hall 4B)" type="button">
+<span class="material-symbols-outlined text-[16px]">apartment</span>
+                Science Atrium
+              </button>
+<button class="venue-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all flex items-center gap-space-xs" data-venue="Central Quad Main Amphitheater" type="button">
+<span class="material-symbols-outlined text-[16px]">nature</span>
+                Quad Stage
+              </button>
+<button class="venue-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all flex items-center gap-space-xs" data-venue="Student Union Sunken Plaza" type="button">
+<span class="material-symbols-outlined text-[16px]">deck</span>
+                Union Plaza
+              </button>
+<button class="venue-pill px-space-md py-space-xs rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all flex items-center gap-space-xs" data-venue="Engineering MakerSpace Wing B" type="button">
+<span class="material-symbols-outlined text-[16px]">precision_manufacturing</span>
+                MakerSpace
+              </button>
+</div>
+<input class="w-full bg-surface-container-lowest text-on-surface rounded-DEFAULT px-space-md py-space-sm placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container transition-all font-body-md text-body-md" id="venueCustomInput" placeholder="Or type custom campus location..." type="text" value="Science &amp; Tech Atrium (Hall 4B)"/>
+</div>
+</section>
+<!-- Step 3: Capacity & Access Control -->
+<section class="bg-surface-container-low rounded-DEFAULT p-space-lg shadow-xl relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline-sm text-headline-sm font-bold">3</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Capacity &amp; Access Governance</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Gatekeeping, campus SSO security, and waitlist queues.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">security</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Attendee Cap Stepper -->
+<div class="flex flex-col gap-space-xs bg-surface-container-lowest p-space-md rounded-DEFAULT">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface">Capacity Ceiling</label>
+<span class="font-label-sm text-label-sm text-primary font-mono" id="capDisplay">250 seats</span>
+</div>
+<div class="flex items-center gap-space-md mt-space-xs">
+<button class="w-10 h-10 rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface flex items-center justify-center transition-colors" id="capDecBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<input class="flex-1 accent-primary-container cursor-pointer" id="capInput" max="1000" min="10" step="10" type="range" value="250"/>
+<button class="w-10 h-10 rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface flex items-center justify-center transition-colors" id="capIncBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<div class="flex justify-between text-outline font-label-sm text-label-sm pt-space-xs">
+<span>10 Intimate</span>
+<span>500 Standard</span>
+<span>1,000 Arena</span>
+</div>
+</div>
+<!-- Waitlist Toggle Switch -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-space-md rounded-DEFAULT">
+<div class="flex flex-col pr-space-sm">
+<span class="font-label-md text-label-md text-on-surface">Automated Waitlist Overflow</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Instant spillover with drop-out re-allocations.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+<input checked="" class="sr-only peer" id="waitlistToggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-primary-container after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+<!-- Registration Scope Selector -->
+<div class="mt-space-md flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface">Access Authorization Scope</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="cursor-pointer p-space-md rounded-DEFAULT bg-surface-container-high ring-2 ring-primary-container flex items-start gap-space-sm transition-all" id="scopeEdu">
+<input checked="" class="mt-1 accent-primary-container" name="regScope" type="radio" value="campus"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Campus-Only (.edu SSO)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Restricted strictly to validated active enrolled student and faculty accounts.</span>
+</div>
+</div>
+<div class="cursor-pointer p-space-md rounded-DEFAULT bg-surface-container-lowest hover:bg-surface-container-high flex items-start gap-space-sm transition-all" id="scopePublic">
+<input class="mt-1 accent-primary-container" name="regScope" type="radio" value="public"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Open Public / Inter-Collegiate</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Allows external high school recruits, visiting scholars, and community guests.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Step 4: Banner Cover Media -->
+<section class="bg-surface-container-low rounded-DEFAULT p-space-lg shadow-xl relative overflow-hidden">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline-sm text-headline-sm font-bold">4</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Banner Cover Uploader</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">High-fidelity imagery for feed highlights &amp; calendar posters.</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-mono">16:9 REC</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Preset Thumbnails Selector -->
+<div class="cursor-pointer rounded-DEFAULT overflow-hidden bg-surface-container-lowest p-space-xs relative group cover-preset active-preset ring-2 ring-primary-container" data-cover-type="cyber">
+<div class="w-full h-24 rounded-DEFAULT bg-cover bg-center" data-alt="Energetic collegiate hackathon in a moody dark tech lab with neon purple and indigo LED glow, university students coding together around monitors with futuristic AI code graphics" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBOmPe5kGZQpsHFcUJYSTCQZNXzrgvEoDl2QW2MBvBmUCRO-sjCS4QgIDLjbqiYSaHCRug3CqNpm4yK1iuzefqVNlav9ZH1HgxjR_cjicQfwkPskY8AnxK0gaE8Byuy9_1y3gVxU7UcSsswSt1n2lO5htieBCVwhZX7s83_6v1Nv0_FJCZ-R_pf0PLVJJJH-ghrrZnyI7W3f31zQAIvf511L_IwJyWDHkIy14YCM9sb')"></div>
+<div class="flex items-center justify-between px-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Cyber Synth</span>
+<span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+</div>
+</div>
+<div class="cursor-pointer rounded-DEFAULT overflow-hidden bg-surface-container-lowest p-space-xs relative group cover-preset hover:bg-surface-container-high transition-all" data-cover-type="quad">
+<div class="w-full h-24 rounded-DEFAULT bg-cover bg-center" data-alt="Atmospheric university quad stage under dusk skies with glowing string lights, student crowd listening to ambient live synthesizer and electronic instruments with dramatic silhouettes" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD4RY6XPoPGMYYL6KranegOCxVDIeumjz5IawaiSbGiWEUlRPQTL5cBr7DKw5Tj1StAzoItg3U9dYqb8w6J8dQC8Q8jS4uZoCGlKbGovr21RsTeRibTm8pLcdDU1_4n2evH59ILHDU7NPU8cqZO6cLjOHSXUQZsiJ_4FbCW23I1f5k1eDyyOgTlXC77O0KJfPNFla9K-ZjBymoz-m6lR-aeYdW_SFDtJ_xh01OUdLvP')"></div>
+<div class="flex items-center justify-between px-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface font-semibold">Sonic Quad</span>
+<span class="material-symbols-outlined text-outline text-[16px]">radio_button_unchecked</span>
+</div>
+</div>
+<div class="cursor-pointer rounded-DEFAULT overflow-hidden bg-surface-container-lowest p-space-xs relative group cover-preset hover:bg-surface-container-high transition-all" data-cover-type="atrium">
+<div class="w-full h-24 rounded-DEFAULT bg-cover bg-center" data-alt="Futuristic glass architecture of an illuminated science atrium at night, collegiate banner stands, modern clean industrial lighting and digital projector displays" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAm-uoqCNkg4ScYGkvhVjgqYkbirouSi6hYnXLqhPsdWamp_MfnArF_aXeSl4-NcDB4R6osXC5xSRHgFCuCi1eB0G1H90p0GgIcnvpaFuxNVSG5_wDR2VavARvuel8M6ZyIaOiD73k-haQQ66cH7Ty2uCeqli4rLHthKDNRANBPPA3KAjoDw_OlY8PIu3lYstPZr4a_y3Ssa4dGUA95pyJOdIvMa7K-76vGldnFFvJG')"></div>
+<div class="flex items-center justify-between px-space-xs pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-on-surface font-semibold">Glass Atrium</span>
+<span class="material-symbols-outlined text-outline text-[16px]">radio_button_unchecked</span>
+</div>
+</div>
+</div>
+<!-- Drag and Drop Custom Zone -->
+<div class="mt-space-md p-space-lg rounded-DEFAULT bg-surface-container-lowest flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container transition-all">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary mb-space-xs">
+<span class="material-symbols-outlined text-[24px]">cloud_upload</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Upload High-Res Banner (.webp, .png, .jpg)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Recommended 1920x1080px or higher. Max payload 12MB.</span>
+</div>
+</section>
+</div>
+<!-- Right Column: Sticky Live Student Feed Preview & Deployment Terminal (5 Cols) -->
+<div class="xl:col-span-5 sticky top-20 flex flex-col gap-space-lg">
+<!-- Preview Container Panel -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-lg shadow-2xl relative">
+<!-- Section Heading with Live Simulation Status -->
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">visibility</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Student Live Feed Preview</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-sm py-space-xs rounded-full bg-surface-container-high font-mono text-outline">
+              VIEWPORT: 390px Mobile
+            </span>
+</div>
+<!-- Mock Student Mobile Glass Frame -->
+<div class="mx-auto w-full max-w-sm bg-surface-container-lowest rounded-lg p-space-sm shadow-xl relative overflow-hidden">
+<!-- Cover Banner Preview with Overlay Badges -->
+<div class="relative w-full h-44 rounded-DEFAULT overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-all duration-300" data-alt="Energetic collegiate hackathon in a moody dark tech lab with neon purple and indigo LED glow, university students coding together around monitors with futuristic AI code graphics" id="previewCover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB0k4jUS5p_nfb-01T0oS1TDU1rAUJsKBKZnjxBiB6OZflbw6sTGcmJ16vVK7Bw3Ev81ueGQFR0d-nQ4rj5h9HGAy-oa2pwy8qlJhPhdB8tdC9dgTy-ILOpNLY_aov8CCGNp_RzhzmSYGFob7qn_KcCRdhpIX-nwdUbM9HMelZcHmre7H5QyUsI_hkX0QowhodiHkXyrlYMzgszTbTIQUbCC6Fuf2VKJyGJGAc1GkYL')"></div>
+<!-- Gradient Scrim -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/30 to-transparent"></div>
+<!-- Status Pill Top Left -->
+<div class="absolute top-3 left-3 flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-lowest/80 backdrop-blur-md shadow-md">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-bold" id="previewStatusBadge">PRE-REGISTRATION OPEN</span>
+</div>
+<!-- Scope Pill Top Right -->
+<div class="absolute top-3 right-3 px-space-sm py-space-xs rounded-full bg-surface-container-lowest/80 backdrop-blur-md font-label-sm text-label-sm text-on-surface font-mono" id="previewScopeBadge">
+                CAMPUS SSO
+              </div>
+<!-- Realm Category Pill Bottom Left -->
+<div class="absolute bottom-3 left-3">
+<span class="px-space-md py-space-xs rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold shadow-md" id="previewRealmBadge">
+                  Tech
+                </span>
+</div>
+</div>
+<!-- Card Content Body -->
+<div class="p-space-sm flex flex-col gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-extrabold line-clamp-2" id="previewTitle">
+                Quantum Hacks &amp; AI Summit 2025
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2" id="previewTagline">
+                Join over 250 engineers, designers, and neural architecture enthusiasts for 36 hours of continuous hacking.
+              </p>
+<!-- Meta Specs Grid -->
+<div class="grid grid-cols-2 gap-space-xs py-space-xs bg-surface-container-low rounded-DEFAULT px-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Date &amp; Time</span>
+<span class="font-label-md text-label-md text-on-surface truncate" id="previewDateTimes">Nov 14 • 18:00</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">Location</span>
+<span class="font-label-md text-label-md text-on-surface truncate" id="previewVenue">Science &amp; Tech Atrium</span>
+</div>
+</div>
+</div>
+<!-- Live Capacity Bar & Social Proof -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">group</span>
+                    Spots Remaining
+                  </span>
+<span class="font-mono text-tertiary font-bold" id="previewCapFillText">250 available</span>
+</div>
+<!-- Capacity Progress Bar -->
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-tertiary w-3/4 rounded-full transition-all"></div>
+</div>
+</div>
+<!-- Mock Student Pass RSVP Trigger Button -->
+<div class="pt-space-xs">
+<button class="w-full py-space-sm rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-lg hover:shadow-primary-container/40 transition-all cursor-default" type="button">
+<span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+                  Claim Student Pass (.edu)
+                </button>
+</div>
+</div>
+</div>
+<!-- Deployment Console & API Controller -->
+<div class="mt-space-lg flex flex-col gap-space-md pt-space-md bg-surface-container p-space-md rounded-DEFAULT">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">terminal</span>
+                Cluster Endpoint
+              </span>
+<span class="font-label-sm text-label-sm font-mono text-outline">POST /api/v1/events</span>
+</div>
+<!-- Terminal Output Log Box -->
+<div class="p-space-sm bg-surface-container-lowest rounded-DEFAULT font-mono text-body-sm text-body-sm text-on-surface-variant overflow-x-auto space-y-1" id="terminalLog">
+<div class="flex items-center gap-2 text-outline">
+<span>&gt;</span>
+<span>Payload initialized. Form listeners hydrated.</span>
+</div>
+<div class="flex items-center gap-2 text-tertiary" id="validationPing">
+<span>&gt;</span>
+<span>Schema validation: PASS [0 warnings]</span>
+</div>
+</div>
+<!-- Action Buttons Grid -->
+<div class="flex flex-col sm:flex-row items-center gap-space-sm">
+<button class="w-full sm:w-1/3 py-space-sm rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-space-xs transition-all shadow-sm" id="saveDraftActionBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                Draft
+              </button>
+<button class="w-full sm:w-2/3 py-space-sm rounded-full bg-primary-container hover:bg-primary-container/90 text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-space-xs shadow-[0_0_20px_rgba(88,67,232,0.4)] transition-all" id="publishEventBtn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="publishIcon">rocket_launch</span>
+<span id="publishText">Publish Event Now</span>
+</button>
+</div>
+<!-- Feedback Alert Display (Hidden by default) -->
+<div class="hidden p-space-md rounded-DEFAULT bg-tertiary-container text-on-tertiary-container flex items-start gap-space-sm transition-all duration-300" id="feedbackAlert">
+<span class="material-symbols-outlined text-tertiary-fixed text-[20px] mt-0.5">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-tertiary-container" id="alertTitle">Broadcast Deployed!</span>
+<span class="font-body-sm text-body-sm text-on-tertiary-container" id="alertDesc">Event was successfully published with ID #EVT-2025-994. Pushed to campus discover algorithms.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Inline Script for Reactive Synchronization & Event Handlers -->
+<script>
+    (function initEventStudio() {
+      // Element references
+      const titleInput = document.getElementById('eventTitleInput');
+      const taglineInput = document.getElementById('eventTaglineInput');
+      const titleCharCount = document.getElementById('titleCharCount');
+      const previewTitle = document.getElementById('previewTitle');
+      const previewTagline = document.getElementById('previewTagline');
+      
+      const dateInput = document.getElementById('eventDateInput');
+      const startTimeInput = document.getElementById('startTimeInput');
+      const previewDateTimes = document.getElementById('previewDateTimes');
+      
+      const venueCustomInput = document.getElementById('venueCustomInput');
+      const previewVenue = document.getElementById('previewVenue');
+      
+      const capInput = document.getElementById('capInput');
+      const capDisplay = document.getElementById('capDisplay');
+      const previewCapFillText = document.getElementById('previewCapFillText');
+      const capDecBtn = document.getElementById('capDecBtn');
+      const capIncBtn = document.getElementById('capIncBtn');
+      
+      const previewRealmBadge = document.getElementById('previewRealmBadge');
+      const realmButtons = document.querySelectorAll('.realm-pill');
+      
+      const quickVenues = document.querySelectorAll('.venue-pill');
+      const coverPresets = document.querySelectorAll('.cover-preset');
+      const previewCover = document.getElementById('previewCover');
+      
+      const waitlistToggle = document.getElementById('waitlistToggle');
+      const previewStatusBadge = document.getElementById('previewStatusBadge');
+      
+      const scopeRadios = document.querySelectorAll('input[name="regScope"]');
+      const previewScopeBadge = document.getElementById('previewScopeBadge');
+      const scopeEdu = document.getElementById('scopeEdu');
+      const scopePublic = document.getElementById('scopePublic');
+      
+      const publishBtn = document.getElementById('publishEventBtn');
+      const publishIcon = document.getElementById('publishIcon');
+      const publishText = document.getElementById('publishText');
+      const saveDraftActionBtn = document.getElementById('saveDraftActionBtn');
+      const topSaveDraftBtn = document.getElementById('topSaveDraftBtn');
+      const terminalLog = document.getElementById('terminalLog');
+      const feedbackAlert = document.getElementById('feedbackAlert');
+      const alertTitle = document.getElementById('alertTitle');
+      const alertDesc = document.getElementById('alertDesc');
+
+      // 1. Reactive Title & Tagline Listeners
+      if (titleInput) {
+        titleInput.addEventListener('input', (e) => {
+          const val = e.target.value;
+          previewTitle.textContent = val.trim() || 'Untitled Campus Event';
+          titleCharCount.textContent = `${val.length}/80`;
+        });
+      }
+
+      if (taglineInput) {
+        taglineInput.addEventListener('input', (e) => {
+          const val = e.target.value;
+          previewTagline.textContent = val.trim() || 'No description provided yet.';
+        });
+      }
+
+      // 2. Reactive Schedule Format
+      function updateSchedule() {
+        if (!dateInput || !startTimeInput || !previewDateTimes) return;
+        const dateVal = dateInput.value;
+        const timeVal = startTimeInput.value;
+        if (!dateVal) return;
+        const d = new Date(dateVal + 'T00:00:00');
+        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const formatted = `${monthNames[d.getMonth()]} ${d.getDate()} \u2022 ${timeVal || 'TBD'}`;
+        previewDateTimes.textContent = formatted;
+      }
+      if (dateInput) dateInput.addEventListener('change', updateSchedule);
+      if (startTimeInput) startTimeInput.addEventListener('input', updateSchedule);
+
+      // 3. Reactive Realm Selectors
+      realmButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          realmButtons.forEach(b => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container');
+            b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+          });
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+          btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+          const realmName = btn.getAttribute('data-realm');
+          if (previewRealmBadge) {
+            previewRealmBadge.textContent = realmName;
+          }
+          appendTerminalLog(`Category switched to: ${realmName}`, 'text-outline');
+        });
+      });
+
+      // 4. Quick Venues Selectors
+      quickVenues.forEach(vBtn => {
+        vBtn.addEventListener('click', () => {
+          quickVenues.forEach(b => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container');
+            b.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+          });
+          vBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+          vBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+          const venueVal = vBtn.getAttribute('data-venue');
+          venueCustomInput.value = venueVal;
+          previewVenue.textContent = venueVal.split('(')[0].trim();
+        });
+      });
+
+      if (venueCustomInput) {
+        venueCustomInput.addEventListener('input', (e) => {
+          previewVenue.textContent = e.target.value.split('(')[0].trim() || 'TBA Room';
+        });
+      }
+
+      // 5. Capacity Stepper & Slider
+      function updateCap(val) {
+        const num = parseInt(val, 10);
+        capInput.value = num;
+        capDisplay.textContent = `${num} seats`;
+        previewCapFillText.textContent = `${num} available`;
+      }
+
+      if (capInput) {
+        capInput.addEventListener('input', (e) => updateCap(e.target.value));
+      }
+      if (capDecBtn) {
+        capDecBtn.addEventListener('click', () => {
+          const cur = parseInt(capInput.value, 10);
+          if (cur > 10) updateCap(cur - 10);
+        });
+      }
+      if (capIncBtn) {
+        capIncBtn.addEventListener('click', () => {
+          const cur = parseInt(capInput.value, 10);
+          if (cur < 1000) updateCap(cur + 10);
+        });
+      }
+
+      // 6. Waitlist Toggle Status
+      if (waitlistToggle) {
+        waitlistToggle.addEventListener('change', (e) => {
+          if (e.target.checked) {
+            previewStatusBadge.textContent = 'PRE-REGISTRATION OPEN';
+            appendTerminalLog('Auto-waitlist: ENABLED', 'text-tertiary');
+          } else {
+            previewStatusBadge.textContent = 'STRICT CAP ENFORCED';
+            appendTerminalLog('Auto-waitlist: DISABLED', 'text-secondary');
+          }
+        });
+      }
+
+      // 7. Scope Radio Toggle
+      scopeRadios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          if (e.target.value === 'campus') {
+            previewScopeBadge.textContent = 'CAMPUS SSO';
+            scopeEdu.classList.add('ring-2', 'ring-primary-container', 'bg-surface-container-high');
+            scopeEdu.classList.remove('bg-surface-container-lowest');
+            scopePublic.classList.remove('ring-2', 'ring-primary-container', 'bg-surface-container-high');
+            scopePublic.classList.add('bg-surface-container-lowest');
+          } else {
+            previewScopeBadge.textContent = 'OPEN GUEST';
+            scopePublic.classList.add('ring-2', 'ring-primary-container', 'bg-surface-container-high');
+            scopePublic.classList.remove('bg-surface-container-lowest');
+            scopeEdu.classList.remove('ring-2', 'ring-primary-container', 'bg-surface-container-high');
+            scopeEdu.classList.add('bg-surface-container-lowest');
+          }
+        });
+      });
+
+      // 8. Cover Preset Swapper
+      const presetPrompts = {
+        cyber: "Energetic collegiate hackathon in a moody dark tech lab with neon purple and indigo LED glow, university students coding together around monitors with futuristic AI code graphics",
+        quad: "Atmospheric university quad stage under dusk skies with glowing string lights, student crowd listening to ambient live synthesizer and electronic instruments with dramatic silhouettes",
+        atrium: "Futuristic glass architecture of an illuminated science atrium at night, collegiate banner stands, modern clean industrial lighting and digital projector displays"
+      };
+
+      coverPresets.forEach(preset => {
+        preset.addEventListener('click', () => {
+          coverPresets.forEach(p => {
+            p.classList.remove('ring-2', 'ring-primary-container');
+            const icon = p.querySelector('.material-symbols-outlined');
+            if (icon) {
+              icon.textContent = 'radio_button_unchecked';
+              icon.classList.remove('text-primary');
+              icon.classList.add('text-outline');
+            }
+          });
+          preset.classList.add('ring-2', 'ring-primary-container');
+          const checkIcon = preset.querySelector('.material-symbols-outlined');
+          if (checkIcon) {
+            checkIcon.textContent = 'check_circle';
+            checkIcon.classList.remove('text-outline');
+            checkIcon.classList.add('text-primary');
+          }
+          const coverKey = preset.getAttribute('data-cover-type');
+          if (previewCover && presetPrompts[coverKey]) {
+            previewCover.setAttribute('data-alt', presetPrompts[coverKey]);
+            appendTerminalLog(`Cover buffer swapped -> [${coverKey}.asset]`, 'text-outline');
+          }
+        });
+      });
+
+      // Terminal Helper
+      function appendTerminalLog(msg, colorClass = 'text-outline') {
+        if (!terminalLog) return;
+        const row = document.createElement('div');
+        row.className = `flex items-center gap-2 ${colorClass}`;
+        row.innerHTML = `<span>&gt;</span><span>${msg}</span>`;
+        terminalLog.appendChild(row);
+        terminalLog.scrollTop = terminalLog.scrollHeight;
+      }
+
+      // 9. API Publish Simulation
+      let isPublishing = false;
+      if (publishBtn) {
+        publishBtn.addEventListener('click', () => {
+          if (isPublishing) return;
+          isPublishing = true;
+          
+          publishIcon.textContent = 'sync';
+          publishIcon.classList.add('animate-spin');
+          publishText.textContent = 'Disseminating API Payload...';
+          appendTerminalLog('POST /api/v1/events dispatching...', 'text-primary');
+
+          setTimeout(() => {
+            isPublishing = false;
+            publishIcon.textContent = 'task_alt';
+            publishIcon.classList.remove('animate-spin');
+            publishText.textContent = 'Event Live!';
+            publishBtn.classList.remove('bg-primary-container');
+            publishBtn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+
+            appendTerminalLog('HTTP/2 201 CREATED. Redis pub/sub propagated.', 'text-tertiary');
+            
+            if (feedbackAlert) {
+              alertTitle.textContent = "Event Broadcasted Successfully!";
+              alertDesc.textContent = `"${titleInput.value}" is live with ${capInput.value} allocated passes. Realtime subscriptions active.`;
+              feedbackAlert.classList.remove('hidden');
+            }
+          }, 1100);
+        });
+      }
+
+      // 10. Draft Saver Helper
+      function handleSaveDraft() {
+        appendTerminalLog('Saving state to local indexed repository...', 'text-outline');
+        setTimeout(() => {
+          appendTerminalLog('Draft snapshot synchronized: #DFT-802', 'text-tertiary');
+          if (feedbackAlert) {
+            alertTitle.textContent = "Draft Preserved";
+            alertDesc.textContent = "All step inputs, category assignments, and staging settings saved locally.";
+            feedbackAlert.classList.remove('hidden');
+          }
+        }, 400);
+      }
+
+      if (saveDraftActionBtn) saveDraftActionBtn.addEventListener('click', handleSaveDraft);
+      if (topSaveDraftBtn) topSaveDraftBtn.addEventListener('click', handleSaveDraft);
+
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-xl mt-space-xl"><div class="w-full px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[14px]">bolt</span></div><span class="font-headline-sm text-headline-sm text-on-surface">CampusPulse</span><span class="text-outline text-body-sm font-body-sm">© 2025 Collegiate Event Management Ecosystem.</span></div><div class="flex items-center gap-space-lg text-body-sm font-body-sm text-on-surface-variant"><a class="hover:text-on-surface transition-colors" href="#">Campus Compliance</a><a class="hover:text-on-surface transition-colors" href="#">API Directory</a><a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" href="#">Help Center</a></div></div></footer></body></html>
